@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ahmed Saad — Full-Stack &amp; Backend Developer</title>
+  <meta name="description" content="Ahmed Saad — Full-Stack &amp; Backend Developer (.NET 9–11, ASP.NET Core, Next.js 15, Angular 17, PostgreSQL, Redis). Shipped systems, architecture, and contact." />
+  <meta property="og:title" content="Ahmed Saad — Full-Stack &amp; Backend Developer" />
+  <meta property="og:description" content="Production-grade .NET 9–11 and TypeScript platforms: DevMeet Egypt, CURATED, VidPulse, CodeCollab, ShopVerse, QuestMind 3D." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='800'%3EAS%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --subtle: #f2f2f0;
+      --ink: #0a0a0a;
+      --muted: #525252;
+      --faint: #737373;
+      --line: #e5e5e5;
+      --line-dark: #c9c9c9;
+      --live: #059669;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--ink); color: #fff; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 99px; }
+
+    .layout {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 52px) clamp(18px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    /* Sticky Left Rail */
+    .rail {
+      position: sticky;
+      top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 99px;
+      width: fit-content;
+    }
+    .avail-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+    }
+    h1 {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(2.35rem, 3.6vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      margin: 0 0 8px;
+    }
+    .role {
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 14px;
+      font-size: 1rem;
+    }
+    .bio {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .rail-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 10px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .rail-nav a:hover { background: var(--subtle); color: var(--ink); }
+
+    .rail-contact {
+      display: grid;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
+    .btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-dark:hover { background: #262626; }
+    .btn-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .rail-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-variant-numeric: tabular-nums;
+    }
+    .rm-v { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 1.25rem; line-height: 1.1; }
+    .rm-k { font-size: 0.74rem; color: var(--faint); margin-top: 2px; }
+
+    /* Main Content Column */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+      min-width: 0;
+    }
+    .section-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      font-family: 'Archivo', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    /* Filter Chips */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fchip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .fchip:hover { border-color: var(--ink); color: var(--ink); }
+    .fchip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Expandable Case-Study Cards */
+    .work-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 24px;
+      transition: border-color 160ms ease, box-shadow 180ms ease;
+    }
+    .work-card:hover {
+      border-color: var(--line-dark);
+      box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.14);
+    }
+    .work-card.hidden { display: none; }
+    .wc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .wc-title {
+      font-family: 'Archivo', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .live-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .wc-repo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--faint);
+      margin-top: 2px;
+    }
+    .wc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .wc-actions a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--bg);
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .wc-actions a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .wc-desc { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .wc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .wc-tags span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--subtle);
+      color: var(--ink);
+    }
+    details {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+    summary {
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1rem; color: var(--faint); }
+    details[open] summary::after { content: "−"; }
+    .arch-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Stack Matrix */
+    .stack-rows {
+      display: grid;
+      gap: 12px;
+    }
+    .stack-row {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .sr-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .sr-val { color: var(--muted); font-size: 0.92rem; }
+
+    /* Experience */
+    .exp-list { display: grid; gap: 14px; }
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .exp-card h3 { font-family: 'Archivo', sans-serif; font-size: 1.06rem; margin: 0 0 3px; }
+    .exp-org { color: var(--muted); font-size: 0.9rem; }
+    .exp-date { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--faint); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--faint);
+    }
+    footer a { color: var(--ink); font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; gap: 36px; }
+      .rail { position: static; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+      .rail-nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .stack-row { grid-template-columns: 1fr; gap: 6px; }
+      .work-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="rail">
+      <div>
+        <div class="avail"><span class="avail-dot"></span>Cairo, Egypt · Open to Roles</div>
+      </div>
+      <div>
+        <h1>Ahmed Saad</h1>
+        <p class="role">Full-Stack &amp; Backend Developer</p>
+        <p class="bio">Building production-grade .NET 9–11 and TypeScript platforms focused on Vertical Slice Architecture, CQRS, real-time systems, and Playwright E2E testing.</p>
+      </div>
+
+      <nav class="rail-nav" aria-label="Page sections">
+        <a href="#work"><span>Selected Systems</span><span>06</span></a>
+        <a href="#stack"><span>Technical Stack</span><span>04</span></a>
+        <a href="#background"><span>Experience &amp; Education</span><span>03</span></a>
+      </nav>
+
+      <div class="rail-contact">
+        <a class="btn btn-dark" href="mailto:ahmedbassl913@gmail.com">ahmedbassl913@gmail.com</a>
+        <div class="btn-row">
+          <a class="btn" href="https://wa.me/201016659869" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="https://www.linkedin.com/in/ahmed-saad-2234b1408/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <a class="btn" href="https://github.com/ahmed-Basal" target="_blank" rel="noopener">github.com/ahmed-Basal</a>
+      </div>
+
+      <div class="rail-meta">
+        <div><div class="rm-v">15</div><div class="rm-k">Public Repos</div></div>
+        <div><div class="rm-v">15</div><div class="rm-k">Stars</div></div>
+        <div><div class="rm-v">12</div><div class="rm-k">Followers</div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="work">
+        <div class="section-top">
+          <h2>Selected Systems</h2>
+          <div class="filters" role="group" aria-label="Filter projects by stack">
+            <button class="fchip" aria-pressed="true" data-filter="all">All (6)</button>
+            <button class="fchip" aria-pressed="false" data-filter="dotnet">.NET</button>
+            <button class="fchip" aria-pressed="false" data-filter="ts">TypeScript</button>
+            <button class="fchip" aria-pressed="false" data-filter="realtime">Real-Time</button>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-card" data-cats="dotnet ts realtime">
+            <div class="wc-head">
+              <div>
+                <h3 class="wc-title">DevMeet Egypt <span class="live-badge">LIVE</span></h3>
+                <div class="wc-repo">ahmed-Basal/Event-Hub</div>
+              </div>
+              <div class="wc-actions">
+                <a href="https://devmeet-egypt.vercel.app" target="_blank" rel="noopener">Live App &nearr;</a>
+                <a href="https://github.com/ahmed-Basal/Event-Hub" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <p class="wc-desc">Open-source meetup discovery, ticketing, and community operations platform engineered for Egypt's developer ecosystem.</p>
+            <div class="wc-tags"><span>.NET 11</span><span>FastEndpoints</span><span>Next.js 15</span><span>PostgreSQL 17</span><span>Keycloak 26.1</span><span>Stripe</span><span>SignalR</span><span>OpenTelemetry</span></div>
+            <details>
+              <summary>Architectural highlights</summary>
+              <ul class="arch-list">
+                <li>Keycloak 26.1 (OIDC + PKCE S256) with AES-256-GCM encrypted HttpOnly session cookies and Redis-cached RBAC.</li>
+                <li>Stripe checkout with Idempotency-Key support and PostgreSQL advisory locks preventing ticket overselling.</li>
+                <li>SignalR (Redis backplane), SSE notifications, 4 Hangfire jobs, and full Seq/Jaeger/Prometheus/Grafana telemetry.</li>
+              </ul>
+            </details>
+          </article>
+
+          <article class="work-card" data-cats="dotnet ts realtime">
+            <div class="wc-head">
+              <div>
+                <h3 class="wc-title">CURATED</h3>
+                <div class="wc-repo">ahmed-Basal/CURATED</div>
+              </div>
+              <div class="wc-actions">
+                <a href="https://github.com/ahmed-Basal/CURATED" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <p class="wc-desc">Self-hosted luxury e-commerce storefront and 5-tab admin platform ready in one Docker Compose command.</p>
+            <div class="wc-tags"><span>.NET 10</span><span>Next.js 15</span><span>PostgreSQL / SQL Server</span><span>Redis 7</span><span>Stripe</span><span>SignalR</span><span>Playwright</span></div>
+            <details>
+              <summary>Architectural highlights</summary>
+              <ul class="arch-list">
+                <li>Redis 7 distributed shopping cart caching (3-day TTL) paired with optimistic concurrency checks under concurrent checkout.</li>
+                <li>HMAC-SHA512 JWT auth with rotating HttpOnly refresh cookies, IP rate limiting, and security headers.</li>
+                <li>Real-time customer concierge chat via SignalR, SSE email streaming, and end-to-end Playwright suites.</li>
+              </ul>
+            </details>
+          </article>
+
+          <article class="work-card" data-cats="dotnet ts realtime">
+            <div class="wc-head">
+              <div>
+                <h3 class="wc-title">VidPulse</h3>
+                <div class="wc-repo">ahmed-Basal/VidePlus</div>
+              </div>
+              <div class="wc-actions">
+                <a href="https://github.com/ahmed-Basal/VidePlus" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <p class="wc-desc">Full-stack video streaming, Creator Studio, and real-time SSE notification platform built with .NET 10 Minimal API Vertical Slices and Next.js 15.</p>
+            <div class="wc-tags"><span>.NET 10 VSA</span><span>Next.js 15</span><span>SQL Server</span><span>HTTP 206</span><span>SSE</span><span>Cloudinary</span></div>
+            <details>
+              <summary>Architectural highlights</summary>
+              <ul class="arch-list">
+                <li>Zero MVC controllers or MediatR boilerplate — auto-discovered IEndpoint feature slices over a single AppDbContext.</li>
+                <li>HTTP 206 byte-range video streaming, Creator Studio uploads (Azure Blob / Cloudinary / local fallback), and single-flight BFF 401 refresh.</li>
+              </ul>
+            </details>
+          </article>
+
+          <article class="work-card" data-cats="dotnet">
+            <div class="wc-head">
+              <div>
+                <h3 class="wc-title">CodeCollab</h3>
+                <div class="wc-repo">ahmed-Basal/codecollabs</div>
+              </div>
+              <div class="wc-actions">
+                <a href="https://github.com/ahmed-Basal/codecollabs" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <p class="wc-desc">Developer collaboration workspace for project discovery, team formation, and task tracking with Feature-Based Vertical Slices and lightweight CQRS.</p>
+            <div class="wc-tags"><span>.NET 9</span><span>ASP.NET Core MVC</span><span>Minimal APIs</span><span>PostgreSQL</span><span>CQRS</span><span>Playwright</span></div>
+          </article>
+
+          <article class="work-card" data-cats="ts">
+            <div class="wc-head">
+              <div>
+                <h3 class="wc-title">ShopVerse</h3>
+                <div class="wc-repo">ahmed-Basal/ShopVerse</div>
+              </div>
+              <div class="wc-actions">
+                <a href="https://github.com/ahmed-Basal/ShopVerse" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <p class="wc-desc">Full-stack e-commerce storefront and 8-view role-based admin dashboard with JWT RBAC, Stripe &amp; COD checkout, Multer/Sharp image pipelines, and Redis queues.</p>
+            <div class="wc-tags"><span>Angular 17</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>Prisma</span><span>PostgreSQL</span><span>Redis</span></div>
+          </article>
+
+          <article class="work-card" data-cats="ts">
+            <div class="wc-head">
+              <div>
+                <h3 class="wc-title">QuestMind 3D</h3>
+                <div class="wc-repo">ahmed-Basal/questmind-3d</div>
+              </div>
+              <div class="wc-actions">
+                <a href="https://github.com/ahmed-Basal/questmind-3d" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <p class="wc-desc">Tactile 3D Neo-Brutalist Windows desktop focus &amp; task management OS with time blocks, 30-day habits heatmap, 14-table local SQLite database, and Web + Electron Playwright E2E tests.</p>
+            <div class="wc-tags"><span>TypeScript</span><span>Electron</span><span>SQLite</span><span>Playwright</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="stack">
+        <div class="section-top"><h2>Technical Stack</h2></div>
+        <div class="stack-rows">
+          <div class="stack-row"><div class="sr-label">Backend</div><div class="sr-val">C# 13, .NET 9/10/11, ASP.NET Core (Minimal APIs, FastEndpoints, MVC), Node.js, Express, EF Core, Prisma</div></div>
+          <div class="stack-row"><div class="sr-label">Frontend &amp; Desktop</div><div class="sr-val">Next.js 15, React 19, Angular 17+, PrimeNG, TypeScript, Tailwind CSS, Electron</div></div>
+          <div class="stack-row"><div class="sr-label">Databases &amp; Cache</div><div class="sr-val">PostgreSQL 17, SQL Server, Redis 7, SQLite, MongoDB</div></div>
+          <div class="stack-row"><div class="sr-label">Delivery &amp; Security</div><div class="sr-val">Vertical Slice Architecture, CQRS, Modular Monolith, Keycloak, JWT, Stripe, SignalR, SSE, OpenTelemetry, Docker, GitHub Actions, Playwright</div></div>
+        </div>
+      </section>
+
+      <section id="background">
+        <div class="section-top"><h2>Experience &amp; Education</h2></div>
+        <div class="exp-list">
+          <div class="exp-card">
+            <div><h3>MEAN-Stack Trainee</h3><div class="exp-org">National Telecommunication Institute (NTI) · Built ShopVerse end to end</div></div>
+            <div class="exp-date">Jun 2026 — Jul 2026</div>
+          </div>
+          <div class="exp-card">
+            <div><h3>.NET Developer Intern</h3><div class="exp-org">Digital Egypt Pioneers Initiative (DEPI) · 7-month .NET track &amp; CodeCollab backend</div></div>
+            <div class="exp-date">Nov 2024 — May 2025</div>
+          </div>
+          <div class="exp-card">
+            <div><h3>B.Sc. Computer Science / Information Systems</h3><div class="exp-org">Misr Higher Institute for Commerce and Computers · Mansoura, Egypt</div></div>
+            <div class="exp-date">Expected 2027</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>Ahmed Saad · Cairo, Egypt</span>
+        <a href="https://github.com/ahmed-Basal" target="_blank" rel="noopener">github.com/ahmed-Basal &nearr;</a>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.fchip');
+    const cards = document.querySelectorAll('.work-card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach(c => {
+          const cats = c.dataset.cats.split(' ');
+          c.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
