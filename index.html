@@ -4,410 +4,943 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Ahmed Saad — Full-Stack &amp; Backend Developer</title>
-  <meta name="description" content="Ahmed Saad — Full-Stack &amp; Backend Developer (.NET 9–11, ASP.NET Core, Next.js 15, Angular 17, PostgreSQL, Redis). Shipped systems, architecture, and contact." />
+  <meta name="description" content="Ahmed Saad — Full-Stack &amp; Backend Developer (.NET 9–11, ASP.NET Core, Next.js 15, Angular 17, PostgreSQL, Redis). Interactive 3D showcase of shipped systems." />
   <meta property="og:title" content="Ahmed Saad — Full-Stack &amp; Backend Developer" />
-  <meta property="og:description" content="Production-grade .NET 9–11 and TypeScript platforms: DevMeet Egypt, CURATED, VidPulse, CodeCollab, ShopVerse, QuestMind 3D." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='800'%3EAS%3C/text%3E%3C/svg%3E" />
+  <meta property="og:description" content="Interactive 3D showcase of production .NET 9–11 and TypeScript platforms: DevMeet Egypt, CURATED, VidPulse, CodeCollab, ShopVerse, QuestMind 3D." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='800'%3EAS%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fafafa;
+      --bg: #f6f8fd;
       --surface: #ffffff;
-      --subtle: #f2f2f0;
-      --ink: #0a0a0a;
-      --muted: #525252;
-      --faint: #737373;
-      --line: #e5e5e5;
-      --line-dark: #c9c9c9;
-      --live: #059669;
+      --ink: #0f172a;
+      --muted: #475569;
+      --faint: #64748b;
+      --line: rgba(15, 23, 42, 0.09);
+      --line-hi: rgba(15, 23, 42, 0.16);
+      --primary: #2563eb;
+      --primary-deep: #1d4ed8;
+      --coral: #f43f5e;
+      --amber: #d97706;
+      --emerald: #059669;
+      --teal: #0d9488;
+      --shadow-3d: 0 24px 50px -22px rgba(15, 23, 42, 0.22), 0 8px 18px -10px rgba(37, 99, 235, 0.14);
+      --shadow-card: 0 14px 34px -18px rgba(15, 23, 42, 0.16);
     }
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--ink);
-      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15.5px;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
       line-height: 1.6;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    ::selection { background: var(--ink); color: #fff; }
-    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
-    ::-webkit-scrollbar { width: 9px; }
+    ::selection { background: var(--primary); color: #fff; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+    ::-webkit-scrollbar { width: 10px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; border: 2px solid var(--bg); }
 
-    .layout {
-      width: min(1240px, 100%);
+    /* Sunlit Atmospheric Backdrop (zero gloom) */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.45;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 520px; height: 520px; top: -140px; right: -80px; background: #bfdbfe; }
+    .orb-2 { width: 420px; height: 420px; top: 280px; left: -120px; background: #fecdd3; animation-delay: -5s; }
+    .orb-3 { width: 460px; height: 460px; bottom: -140px; right: 16%; background: #a7f3d0; animation-delay: -10s; }
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, -24px, 0) scale(1.07); }
+    }
+
+    .container {
+      width: min(1260px, 100%);
       margin: 0 auto;
-      padding: clamp(20px, 4vw, 52px) clamp(18px, 4vw, 44px);
-      display: grid;
-      grid-template-columns: 340px minmax(0, 1fr);
-      gap: clamp(32px, 5vw, 72px);
-      align-items: start;
+      padding: 0 clamp(16px, 4vw, 40px);
     }
 
-    /* Sticky Left Rail */
-    .rail {
+    /* Glassy Daylight Topbar */
+    .topbar {
       position: sticky;
-      top: 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 248, 253, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-    .avail {
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 6px 12px;
-      border-radius: 99px;
-      width: fit-content;
-    }
-    .avail-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--live);
-    }
-    h1 {
-      font-family: 'Archivo', sans-serif;
-      font-size: clamp(2.35rem, 3.6vw, 3.1rem);
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Bricolage Grotesque', sans-serif;
       font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-      margin: 0 0 8px;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
     }
-    .role {
-      font-weight: 600;
-      color: var(--muted);
-      margin: 0 0 14px;
-      font-size: 1rem;
+    .brand-cube {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.55);
+      transform: perspective(200px) rotateY(-10deg) rotateX(6deg);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .bio {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .rail-nav {
+    .brand:hover .brand-cube { transform: perspective(200px) rotateY(10deg) rotateX(-6deg) scale(1.05); }
+    .nav {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-      border-top: 1px solid var(--line);
-      padding-top: 16px;
+      align-items: center;
+      gap: 6px;
     }
-    .rail-nav a {
+    .nav a {
       text-decoration: none;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
-      padding: 8px 10px;
-      border-radius: 6px;
-      display: flex;
-      justify-content: space-between;
-      transition: background 150ms ease, color 150ms ease;
+      padding: 9px 14px;
+      border-radius: 10px;
+      transition: background 160ms ease, color 160ms ease;
     }
-    .rail-nav a:hover { background: var(--subtle); color: var(--ink); }
+    .nav a:hover { background: rgba(37, 99, 235, 0.08); color: var(--primary); }
+    .nav a.nav-cta {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.65);
+    }
+    .nav a.nav-cta:hover { background: var(--primary-deep); color: #fff; }
 
-    .rail-contact {
-      display: grid;
-      gap: 8px;
-      border-top: 1px solid var(--line);
-      padding-top: 18px;
+    /* HERO: Vibrant 3D Showcase Stage */
+    .hero {
+      padding: clamp(28px, 5vw, 64px) 0 clamp(44px, 6vw, 80px);
     }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line-hi);
+      box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.14);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      position: relative;
+    }
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--emerald);
+      opacity: 0.45;
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes ping {
+      0% { transform: scale(0.8); opacity: 0.7; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(2.85rem, 5.4vw, 4.6rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .hero-role {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.18rem, 1.9vw, 1.48rem);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 16px;
+    }
+    .hero-desc {
+      color: var(--muted);
+      max-width: 54ch;
+      margin: 0 0 26px;
+      font-size: 1.02rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    /* Tactile 3D Push Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 7px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.88rem;
-      border: 1px solid var(--line);
-      background: var(--surface);
+      border: 1px solid var(--line-hi);
+      background: #fff;
       color: var(--ink);
-      transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+      box-shadow: 0 4px 0 #dbe2f0, 0 10px 20px -12px rgba(15, 23, 42, 0.22);
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease, background 150ms ease;
+      cursor: pointer;
     }
-    .btn:hover { border-color: var(--ink); transform: translateY(-1px); }
-    .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .btn-dark:hover { background: #262626; }
-    .btn-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #cbd5e1, 0 14px 24px -12px rgba(15, 23, 42, 0.26); }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-deep);
+      box-shadow: 0 4px 0 #1e40af, 0 14px 26px -12px rgba(37, 99, 235, 0.55);
+    }
+    .btn-primary:hover { background: var(--primary-deep); box-shadow: 0 6px 0 #1e3a8a, 0 18px 30px -12px rgba(37, 99, 235, 0.65); }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+      border-color: #047857;
+      box-shadow: 0 4px 0 #065f46, 0 12px 22px -12px rgba(5, 150, 105, 0.5);
+    }
+    .btn-emerald:hover { background: #047857; }
 
-    .rail-meta {
+    .hero-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .stat-num {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
-    .rm-v { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 1.25rem; line-height: 1.1; }
-    .rm-k { font-size: 0.74rem; color: var(--faint); margin-top: 2px; }
+    .stat-lbl { font-size: 0.78rem; font-weight: 600; color: var(--faint); margin-top: 3px; }
 
-    /* Main Content Column */
-    .main {
+    /* TRUE 3D PERSPECTIVE SHOWCASE DECK */
+    .stage-wrap {
+      perspective: 1400px;
       display: flex;
       flex-direction: column;
-      gap: 56px;
-      min-width: 0;
+      gap: 16px;
     }
-    .section-top {
+    .stage-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateY(-8deg) rotateX(4deg);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .stage-frame {
+      position: relative;
+      background: #0f172a;
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: var(--shadow-3d);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transform-style: preserve-3d;
+    }
+    .browser-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
+      gap: 10px;
+      padding: 4px 10px 10px;
+      color: #cbd5e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
     }
-    h2 {
-      font-family: 'Archivo', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin: 0;
+    .dots { display: inline-flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #fb7185; }
+    .dots i:nth-child(2) { background: #fbbf24; }
+    .dots i:nth-child(3) { background: #34d399; }
+    .stage-screen {
+      position: relative;
+      border-radius: 11px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #1e293b;
+      cursor: zoom-in;
     }
+    .stage-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    }
+    .stage-screen:hover img { transform: scale(1.03); }
 
-    /* Filter Chips */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    /* Floating 3D Parallax Depth Badges */
+    .float-card {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line-hi);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 20px 36px -14px rgba(15, 23, 42, 0.28);
+      transform: translateZ(44px);
+      pointer-events: none;
     }
-    .fchip {
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
+    .float-top {
+      top: -16px;
+      right: -12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.76rem;
-      font-weight: 500;
-      padding: 7px 12px;
-      border-radius: 99px;
-      cursor: pointer;
-      transition: all 140ms ease;
+      font-weight: 700;
+      color: var(--ink);
+      animation: bob 5s ease-in-out infinite;
     }
-    .fchip:hover { border-color: var(--ink); color: var(--ink); }
-    .fchip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    /* Expandable Case-Study Cards */
-    .work-grid {
-      display: grid;
-      gap: 14px;
-    }
-    .work-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 22px 24px;
-      transition: border-color 160ms ease, box-shadow 180ms ease;
-    }
-    .work-card:hover {
-      border-color: var(--line-dark);
-      box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.14);
-    }
-    .work-card.hidden { display: none; }
-    .wc-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-    .wc-title {
-      font-family: 'Archivo', sans-serif;
-      font-size: 1.28rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin: 0;
+    .float-badge-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+    .float-bottom {
+      bottom: -18px;
+      left: 16px;
       display: flex;
       align-items: center;
       gap: 10px;
+      animation: bob 6s ease-in-out infinite reverse;
     }
-    .live-badge {
+    .float-title { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 0.95rem; color: var(--ink); line-height: 1.1; }
+    .float-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--primary); }
+    @keyframes bob {
+      0%, 100% { transform: translateZ(44px) translateY(0); }
+      50% { transform: translateZ(44px) translateY(-6px); }
+    }
+
+    /* Floating Mini Phone Mockup overlapping in 3D */
+    .float-phone {
+      position: absolute;
+      right: -14px;
+      bottom: -22px;
+      width: 112px;
+      aspect-ratio: 9 / 17;
+      border-radius: 16px;
+      background: #0f172a;
+      padding: 4px;
+      box-shadow: 0 24px 40px -12px rgba(15, 23, 42, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      transform: translateZ(62px) rotateZ(2deg);
+      overflow: hidden;
+      transition: opacity 220ms ease, transform 280ms ease;
+    }
+    .float-phone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 11px;
+      display: block;
+    }
+    .float-phone.hidden { opacity: 0; pointer-events: none; transform: translateZ(20px) scale(0.9); }
+
+    .stage-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      padding-top: 14px;
+    }
+    .sw-btn {
+      appearance: none;
+      border: 1px solid var(--line-hi);
+      background: #fff;
+      color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 8px 13px;
       border-radius: 99px;
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
+      cursor: pointer;
+      transition: all 160ms ease;
     }
-    .wc-repo {
+    .sw-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    .sw-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      box-shadow: 0 8px 16px -8px rgba(15, 23, 42, 0.5);
+    }
+
+    /* Sections */
+    section { padding: clamp(44px, 6vw, 84px) 0; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(2rem, 3.4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      margin: 0;
+      line-height: 1.05;
+    }
+    .sec-sub { color: var(--muted); margin: 6px 0 0; max-width: 52ch; }
+
+    /* Filter Chips */
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .fchip {
+      appearance: none;
+      border: 1px solid var(--line-hi);
+      background: #fff;
+      color: var(--muted);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .fchip:hover { border-color: var(--primary); color: var(--primary); }
+    .fchip[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* 3D INTERACTIVE PROJECT GALLERY GRID */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+    }
+    .p-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transform-style: preserve-3d;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 200ms ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .p-card:hover {
+      box-shadow: var(--shadow-3d);
+      border-color: var(--accent, var(--primary));
+    }
+    .p-card.hidden { display: none; }
+
+    /* Visual Screenshot Carousel Area */
+    .p-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0f172a;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .p-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .p-card:hover .p-media img { transform: scale(1.04); }
+    .p-pill-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .p-pill-top .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #34d399); }
+    .p-zoom-hint {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .p-media:hover .p-zoom-hint { opacity: 1; transform: translateY(0); }
+
+    /* Screenshot Thumbnail Switcher Strip */
+    .thumb-strip {
+      display: flex;
+      gap: 6px;
+      padding: 10px 18px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .thumb-strip::-webkit-scrollbar { display: none; }
+    .thumb-btn {
+      appearance: none;
+      border: 1px solid var(--line-hi);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 140ms ease;
+    }
+    .thumb-btn:hover { color: var(--ink); border-color: var(--ink); }
+    .thumb-btn[aria-selected="true"] {
+      background: var(--accent, var(--primary));
+      color: #fff;
+      border-color: var(--accent, var(--primary));
+    }
+
+    .p-body {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .p-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .p-title {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+    .p-repo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
       color: var(--faint);
       margin-top: 2px;
     }
-    .wc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .wc-actions a {
-      text-decoration: none;
-      font-size: 0.82rem;
+    .p-desc { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .p-tags span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 4px 9px;
       border-radius: 6px;
-      border: 1px solid var(--line);
-      color: var(--ink);
       background: var(--bg);
-      transition: background 140ms ease, color 140ms ease;
+      color: var(--ink);
+      border: 1px solid var(--line);
     }
-    .wc-actions a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .wc-desc { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
-    .wc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .wc-tags span {
+    .p-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .p-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      border: 1px solid var(--line-hi);
+      color: var(--ink);
+      background: #fff;
+      transition: all 150ms ease;
+    }
+    .p-link:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .p-link.primary { background: var(--accent, var(--primary)); color: #fff; border-color: transparent; }
+    .p-link.primary:hover { filter: brightness(0.92); }
+
+    /* Vibrant Capabilities 3D Tiles */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .cap-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+    }
+    .cap-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-3d); }
+    .cap-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.3);
+    }
+    .cap-card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .cap-card p { margin: 0 0 14px; color: var(--muted); font-size: 0.93rem; }
+    .cap-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cap-chips span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Experience Timeline */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .exp-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .exp-date {
+      display: inline-block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
-      padding: 4px 8px;
-      border-radius: 5px;
-      background: var(--subtle);
-      color: var(--ink);
+      font-weight: 700;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
     }
-    details {
-      border-top: 1px solid var(--line);
-      padding-top: 10px;
-      margin-top: 8px;
-    }
-    summary {
-      cursor: pointer;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ink);
-      list-style: none;
-      display: flex;
+    .exp-card h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.15rem; margin: 0 0 4px; }
+    .exp-org { font-weight: 700; font-size: 0.9rem; color: var(--ink); margin-bottom: 6px; }
+    .exp-desc { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    /* Vibrant High-Energy Contact Card */
+    .contact-shell {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 24px;
+      padding: clamp(28px, 5vw, 54px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 28px;
       align-items: center;
-      justify-content: space-between;
-      padding: 4px 0;
+      box-shadow: var(--shadow-3d);
+      position: relative;
+      overflow: hidden;
     }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; font-size: 1rem; color: var(--faint); }
-    details[open] summary::after { content: "−"; }
-    .arch-list {
-      margin: 10px 0 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.9rem;
+    .contact-shell::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.35), transparent 70%);
+      top: -140px;
+      right: -80px;
+      pointer-events: none;
+    }
+    .contact-shell h2 { color: #fff; margin-bottom: 10px; }
+    .contact-shell p { color: #cbd5e1; margin: 0; max-width: 46ch; }
+    .contact-grid {
       display: grid;
-      gap: 6px;
-    }
-
-    /* Stack Matrix */
-    .stack-rows {
-      display: grid;
-      gap: 12px;
-    }
-    .stack-row {
-      display: grid;
-      grid-template-columns: 180px minmax(0, 1fr);
-      gap: 16px;
-      padding: 16px 20px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-    }
-    .sr-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .sr-val { color: var(--muted); font-size: 0.92rem; }
-
-    /* Experience */
-    .exp-list { display: grid; gap: 14px; }
-    .exp-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 18px 22px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      position: relative;
+      z-index: 1;
     }
-    .exp-card h3 { font-family: 'Archivo', sans-serif; font-size: 1.06rem; margin: 0 0 3px; }
-    .exp-org { color: var(--muted); font-size: 0.9rem; }
-    .exp-date { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--faint); }
+    .c-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-decoration: none;
+      color: #fff;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+    .c-tile:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.14); border-color: #60a5fa; }
+    .c-k { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #93c5fd; font-weight: 700; }
+    .c-v { font-weight: 700; font-size: 0.9rem; word-break: break-word; }
 
     footer {
-      border-top: 1px solid var(--line);
-      padding-top: 22px;
+      padding: 26px 0 44px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
+      gap: 12px;
       color: var(--faint);
+      font-size: 0.86rem;
     }
-    footer a { color: var(--ink); font-weight: 600; text-decoration: none; }
+    footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
 
-    @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; gap: 36px; }
-      .rail { position: static; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-      .rail-nav { display: none; }
+    /* Fullscreen Image Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
-    @media (max-width: 600px) {
-      .stack-row { grid-template-columns: 1fr; gap: 6px; }
-      .work-card { padding: 18px; }
+    .lightbox.open { display: flex; }
+    .lb-inner {
+      position: relative;
+      max-width: min(1080px, 100%);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .lb-inner img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 14px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+      background: #0f172a;
+    }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+    }
+    .lb-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+    @media (max-width: 1020px) {
+      .hero-grid, .gallery-grid, .cap-grid, .exp-grid, .contact-shell { grid-template-columns: 1fr; }
+      .stage-3d { transform: none; }
+      .float-phone { width: 88px; right: 8px; bottom: -14px; }
+      .float-top { right: 8px; }
+    }
+    @media (max-width: 640px) {
+      .nav a:not(.nav-cta) { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .float-phone { display: none; }
+      .float-top { top: -12px; right: 8px; font-size: 0.7rem; padding: 7px 11px; }
+      .float-bottom { bottom: -12px; left: 10px; padding: 8px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .float-top, .float-bottom, .pulse-dot::after { animation: none; }
+      .stage-3d, .p-card { transform: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="layout">
-    <aside class="rail">
-      <div>
-        <div class="avail"><span class="avail-dot"></span>Cairo, Egypt · Open to Roles</div>
-      </div>
-      <div>
-        <h1>Ahmed Saad</h1>
-        <p class="role">Full-Stack &amp; Backend Developer</p>
-        <p class="bio">Building production-grade .NET 9–11 and TypeScript platforms focused on Vertical Slice Architecture, CQRS, real-time systems, and Playwright E2E testing.</p>
-      </div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-      <nav class="rail-nav" aria-label="Page sections">
-        <a href="#work"><span>Selected Systems</span><span>06</span></a>
-        <a href="#stack"><span>Technical Stack</span><span>04</span></a>
-        <a href="#background"><span>Experience &amp; Education</span><span>03</span></a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-cube">AS</span>
+        <span>Ahmed Saad</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Capabilities</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
       </nav>
+    </div>
+  </header>
 
-      <div class="rail-contact">
-        <a class="btn btn-dark" href="mailto:ahmedbassl913@gmail.com">ahmedbassl913@gmail.com</a>
-        <div class="btn-row">
-          <a class="btn" href="https://wa.me/201016659869" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn" href="https://www.linkedin.com/in/ahmed-saad-2234b1408/" target="_blank" rel="noopener">LinkedIn</a>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="live-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Cairo, Egypt · Available for Full-Stack &amp; Backend Roles</span>
+          </div>
+          <h1>Ahmed Saad</h1>
+          <p class="hero-role">Full-Stack &amp; Backend Developer · .NET &amp; TypeScript</p>
+          <p class="hero-desc">
+            I engineer production web platforms end to end — combining resilient <strong>ASP.NET Core (.NET 9–11)</strong> &amp; <strong>Node.js</strong> architectures with crisp <strong>Next.js 15</strong>, <strong>Angular 17</strong>, real-time <strong>SignalR/SSE</strong>, and Playwright E2E verification.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:ahmedbassl913@gmail.com">Email Me</a>
+            <a class="btn btn-emerald" href="https://wa.me/201016659869" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn" href="https://www.linkedin.com/in/ahmed-saad-2234b1408/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/ahmed-Basal" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <div class="stat-num">16</div>
+              <div class="stat-lbl">Public Repos</div>
+            </div>
+            <div class="stat-chip">
+              <div class="stat-num">15</div>
+              <div class="stat-lbl">GitHub Stars</div>
+            </div>
+            <div class="stat-chip">
+              <div class="stat-num">6</div>
+              <div class="stat-lbl">Shipped Systems</div>
+            </div>
+          </div>
         </div>
-        <a class="btn" href="https://github.com/ahmed-Basal" target="_blank" rel="noopener">github.com/ahmed-Basal</a>
-      </div>
 
-      <div class="rail-meta">
-        <div><div class="rm-v">15</div><div class="rm-k">Public Repos</div></div>
-        <div><div class="rm-v">15</div><div class="rm-k">Stars</div></div>
-        <div><div class="rm-v">12</div><div class="rm-k">Followers</div></div>
-      </div>
-    </aside>
+        <!-- Interactive 3D Floating Product Stage -->
+        <div class="stage-wrap">
+          <div class="stage-3d" id="hero-stage">
+            <div class="stage-frame">
+              <div class="browser-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span id="stage-url">devmeet-egypt.vercel.app</span>
+                <span>3D PREVIEW</span>
+              </div>
+              <div class="stage-screen" id="stage-screen" title="Click to view full screen">
+                <img id="stage-img" src="https://raw.githubusercontent.com/ahmed-Basal/Event-Hub/main/docs/assets/screenshots/home.png" alt="DevMeet Egypt live app screenshot" />
+              </div>
 
-    <main class="main">
-      <section id="work">
-        <div class="section-top">
-          <h2>Selected Systems</h2>
-          <div class="filters" role="group" aria-label="Filter projects by stack">
+              <div class="float-card float-top">
+                <span class="float-badge-dot" id="stage-dot"></span>
+                <span id="stage-stack">.NET 11 · Next.js 15 · Keycloak</span>
+              </div>
+
+              <div class="float-card float-bottom">
+                <div>
+                  <div class="float-title" id="stage-title">DevMeet Egypt</div>
+                  <div class="float-sub" id="stage-sub">Click preview to zoom &nearr;</div>
+                </div>
+              </div>
+
+              <div class="float-phone" id="stage-phone">
+                <img id="stage-phone-img" src="https://raw.githubusercontent.com/ahmed-Basal/Event-Hub/main/docs/assets/screenshots/mobile.png" alt="Mobile app preview" />
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-switcher" role="tablist" aria-label="Switch 3D hero project preview">
+            <button class="sw-btn" role="tab" aria-selected="true" data-idx="0">DevMeet Egypt</button>
+            <button class="sw-btn" role="tab" aria-selected="false" data-idx="1">CURATED</button>
+            <button class="sw-btn" role="tab" aria-selected="false" data-idx="2">VidPulse</button>
+            <button class="sw-btn" role="tab" aria-selected="false" data-idx="3">CodeCollab</button>
+            <button class="sw-btn" role="tab" aria-selected="false" data-idx="4">ShopVerse</button>
+            <button class="sw-btn" role="tab" aria-selected="false" data-idx="5">QuestMind 3D</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual 3D Project Gallery with Real Multi-Screenshot Tabs -->
+    <section id="projects">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Shipped Systems Gallery</h2>
+            <p class="sec-sub">Real screenshots from every shipped platform — switch views inside any card or click to inspect full screen.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter projects">
             <button class="fchip" aria-pressed="true" data-filter="all">All (6)</button>
             <button class="fchip" aria-pressed="false" data-filter="dotnet">.NET</button>
             <button class="fchip" aria-pressed="false" data-filter="ts">TypeScript</button>
@@ -415,164 +948,425 @@
           </div>
         </div>
 
-        <div class="work-grid">
-          <article class="work-card" data-cats="dotnet ts realtime">
-            <div class="wc-head">
-              <div>
-                <h3 class="wc-title">DevMeet Egypt <span class="live-badge">LIVE</span></h3>
-                <div class="wc-repo">ahmed-Basal/Event-Hub</div>
-              </div>
-              <div class="wc-actions">
-                <a href="https://devmeet-egypt.vercel.app" target="_blank" rel="noopener">Live App &nearr;</a>
-                <a href="https://github.com/ahmed-Basal/Event-Hub" target="_blank" rel="noopener">GitHub &nearr;</a>
-              </div>
-            </div>
-            <p class="wc-desc">Open-source meetup discovery, ticketing, and community operations platform engineered for Egypt's developer ecosystem.</p>
-            <div class="wc-tags"><span>.NET 11</span><span>FastEndpoints</span><span>Next.js 15</span><span>PostgreSQL 17</span><span>Keycloak 26.1</span><span>Stripe</span><span>SignalR</span><span>OpenTelemetry</span></div>
-            <details>
-              <summary>Architectural highlights</summary>
-              <ul class="arch-list">
-                <li>Keycloak 26.1 (OIDC + PKCE S256) with AES-256-GCM encrypted HttpOnly session cookies and Redis-cached RBAC.</li>
-                <li>Stripe checkout with Idempotency-Key support and PostgreSQL advisory locks preventing ticket overselling.</li>
-                <li>SignalR (Redis backplane), SSE notifications, 4 Hangfire jobs, and full Seq/Jaeger/Prometheus/Grafana telemetry.</li>
-              </ul>
-            </details>
-          </article>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
 
-          <article class="work-card" data-cats="dotnet ts realtime">
-            <div class="wc-head">
-              <div>
-                <h3 class="wc-title">CURATED</h3>
-                <div class="wc-repo">ahmed-Basal/CURATED</div>
-              </div>
-              <div class="wc-actions">
-                <a href="https://github.com/ahmed-Basal/CURATED" target="_blank" rel="noopener">GitHub &nearr;</a>
-              </div>
-            </div>
-            <p class="wc-desc">Self-hosted luxury e-commerce storefront and 5-tab admin platform ready in one Docker Compose command.</p>
-            <div class="wc-tags"><span>.NET 10</span><span>Next.js 15</span><span>PostgreSQL / SQL Server</span><span>Redis 7</span><span>Stripe</span><span>SignalR</span><span>Playwright</span></div>
-            <details>
-              <summary>Architectural highlights</summary>
-              <ul class="arch-list">
-                <li>Redis 7 distributed shopping cart caching (3-day TTL) paired with optimistic concurrency checks under concurrent checkout.</li>
-                <li>HMAC-SHA512 JWT auth with rotating HttpOnly refresh cookies, IP rate limiting, and security headers.</li>
-                <li>Real-time customer concierge chat via SignalR, SSE email streaming, and end-to-end Playwright suites.</li>
-              </ul>
-            </details>
-          </article>
-
-          <article class="work-card" data-cats="dotnet ts realtime">
-            <div class="wc-head">
-              <div>
-                <h3 class="wc-title">VidPulse</h3>
-                <div class="wc-repo">ahmed-Basal/VidePlus</div>
-              </div>
-              <div class="wc-actions">
-                <a href="https://github.com/ahmed-Basal/VidePlus" target="_blank" rel="noopener">GitHub &nearr;</a>
-              </div>
-            </div>
-            <p class="wc-desc">Full-stack video streaming, Creator Studio, and real-time SSE notification platform built with .NET 10 Minimal API Vertical Slices and Next.js 15.</p>
-            <div class="wc-tags"><span>.NET 10 VSA</span><span>Next.js 15</span><span>SQL Server</span><span>HTTP 206</span><span>SSE</span><span>Cloudinary</span></div>
-            <details>
-              <summary>Architectural highlights</summary>
-              <ul class="arch-list">
-                <li>Zero MVC controllers or MediatR boilerplate — auto-discovered IEndpoint feature slices over a single AppDbContext.</li>
-                <li>HTTP 206 byte-range video streaming, Creator Studio uploads (Azure Blob / Cloudinary / local fallback), and single-flight BFF 401 refresh.</li>
-              </ul>
-            </details>
-          </article>
-
-          <article class="work-card" data-cats="dotnet">
-            <div class="wc-head">
-              <div>
-                <h3 class="wc-title">CodeCollab</h3>
-                <div class="wc-repo">ahmed-Basal/codecollabs</div>
-              </div>
-              <div class="wc-actions">
-                <a href="https://github.com/ahmed-Basal/codecollabs" target="_blank" rel="noopener">GitHub &nearr;</a>
-              </div>
-            </div>
-            <p class="wc-desc">Developer collaboration workspace for project discovery, team formation, and task tracking with Feature-Based Vertical Slices and lightweight CQRS.</p>
-            <div class="wc-tags"><span>.NET 9</span><span>ASP.NET Core MVC</span><span>Minimal APIs</span><span>PostgreSQL</span><span>CQRS</span><span>Playwright</span></div>
-          </article>
-
-          <article class="work-card" data-cats="ts">
-            <div class="wc-head">
-              <div>
-                <h3 class="wc-title">ShopVerse</h3>
-                <div class="wc-repo">ahmed-Basal/ShopVerse</div>
-              </div>
-              <div class="wc-actions">
-                <a href="https://github.com/ahmed-Basal/ShopVerse" target="_blank" rel="noopener">GitHub &nearr;</a>
-              </div>
-            </div>
-            <p class="wc-desc">Full-stack e-commerce storefront and 8-view role-based admin dashboard with JWT RBAC, Stripe &amp; COD checkout, Multer/Sharp image pipelines, and Redis queues.</p>
-            <div class="wc-tags"><span>Angular 17</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>Prisma</span><span>PostgreSQL</span><span>Redis</span></div>
-          </article>
-
-          <article class="work-card" data-cats="ts">
-            <div class="wc-head">
-              <div>
-                <h3 class="wc-title">QuestMind 3D</h3>
-                <div class="wc-repo">ahmed-Basal/questmind-3d</div>
-              </div>
-              <div class="wc-actions">
-                <a href="https://github.com/ahmed-Basal/questmind-3d" target="_blank" rel="noopener">GitHub &nearr;</a>
-              </div>
-            </div>
-            <p class="wc-desc">Tactile 3D Neo-Brutalist Windows desktop focus &amp; task management OS with time blocks, 30-day habits heatmap, 14-table local SQLite database, and Web + Electron Playwright E2E tests.</p>
-            <div class="wc-tags"><span>TypeScript</span><span>Electron</span><span>SQLite</span><span>Playwright</span></div>
-          </article>
-        </div>
-      </section>
-
-      <section id="stack">
-        <div class="section-top"><h2>Technical Stack</h2></div>
-        <div class="stack-rows">
-          <div class="stack-row"><div class="sr-label">Backend</div><div class="sr-val">C# 13, .NET 9/10/11, ASP.NET Core (Minimal APIs, FastEndpoints, MVC), Node.js, Express, EF Core, Prisma</div></div>
-          <div class="stack-row"><div class="sr-label">Frontend &amp; Desktop</div><div class="sr-val">Next.js 15, React 19, Angular 17+, PrimeNG, TypeScript, Tailwind CSS, Electron</div></div>
-          <div class="stack-row"><div class="sr-label">Databases &amp; Cache</div><div class="sr-val">PostgreSQL 17, SQL Server, Redis 7, SQLite, MongoDB</div></div>
-          <div class="stack-row"><div class="sr-label">Delivery &amp; Security</div><div class="sr-val">Vertical Slice Architecture, CQRS, Modular Monolith, Keycloak, JWT, Stripe, SignalR, SSE, OpenTelemetry, Docker, GitHub Actions, Playwright</div></div>
-        </div>
-      </section>
-
-      <section id="background">
-        <div class="section-top"><h2>Experience &amp; Education</h2></div>
-        <div class="exp-list">
-          <div class="exp-card">
-            <div><h3>MEAN-Stack Trainee</h3><div class="exp-org">National Telecommunication Institute (NTI) · Built ShopVerse end to end</div></div>
-            <div class="exp-date">Jun 2026 — Jul 2026</div>
-          </div>
-          <div class="exp-card">
-            <div><h3>.NET Developer Intern</h3><div class="exp-org">Digital Egypt Pioneers Initiative (DEPI) · 7-month .NET track &amp; CodeCollab backend</div></div>
-            <div class="exp-date">Nov 2024 — May 2025</div>
-          </div>
-          <div class="exp-card">
-            <div><h3>B.Sc. Computer Science / Information Systems</h3><div class="exp-org">Misr Higher Institute for Commerce and Computers · Mansoura, Egypt</div></div>
-            <div class="exp-date">Expected 2027</div>
+    <!-- Vibrant Engineering Capabilities -->
+    <section id="skills">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Engineering Capabilities</h2>
+            <p class="sec-sub">Full-stack range built on disciplined backend architecture and verified end-to-end user flows.</p>
           </div>
         </div>
-      </section>
+        <div class="cap-grid">
+          <article class="cap-card">
+            <div class="cap-icon" style="background:#2563eb;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><circle cx="7" cy="7.5" r="1" fill="currentColor"/><circle cx="7" cy="16.5" r="1" fill="currentColor"/></svg>
+            </div>
+            <h3>Backend &amp; Data Systems</h3>
+            <p>High-integrity APIs with concurrency safety, relational modeling, distributed caching, and clean vertical boundaries.</p>
+            <div class="cap-chips">
+              <span>.NET 9/10/11</span><span>C# 13</span><span>FastEndpoints</span><span>Minimal APIs</span><span>Node.js</span><span>PostgreSQL 17</span><span>SQL Server</span><span>Redis 7</span><span>EF Core</span><span>Prisma</span>
+            </div>
+          </article>
 
-      <footer>
-        <span>Ahmed Saad · Cairo, Egypt</span>
-        <a href="https://github.com/ahmed-Basal" target="_blank" rel="noopener">github.com/ahmed-Basal &nearr;</a>
-      </footer>
-    </main>
+          <article class="cap-card">
+            <div class="cap-icon" style="background:#059669;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="9" y1="9" x2="9" y2="20"/></svg>
+            </div>
+            <h3>Frontend &amp; Desktop UI</h3>
+            <p>Fast, responsive web storefronts, multi-view admin consoles, BFF auth proxies, and portable Windows desktop apps.</p>
+            <div class="cap-chips">
+              <span>Next.js 15</span><span>React 19</span><span>Angular 17+</span><span>PrimeNG</span><span>TypeScript</span><span>Tailwind CSS</span><span>Electron</span>
+            </div>
+          </article>
+
+          <article class="cap-card">
+            <div class="cap-icon" style="background:#d97706;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 7.5 12 13 2 7.5 12 2"/><polyline points="2 12.5 12 18 22 12.5"/><polyline points="2 17.5 12 23 22 17.5"/></svg>
+            </div>
+            <h3>Architecture, Realtime &amp; QA</h3>
+            <p>Vertical Slice Architecture, CQRS, OIDC/JWT security, Stripe webhooks, SignalR/SSE, full telemetry, and Playwright suites.</p>
+            <div class="cap-chips">
+              <span>VSA + CQRS</span><span>Keycloak</span><span>Stripe</span><span>SignalR</span><span>SSE</span><span>OpenTelemetry</span><span>Docker</span><span>Playwright E2E</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Experience &amp; Education</h2>
+          </div>
+        </div>
+        <div class="exp-grid">
+          <article class="exp-card">
+            <span class="exp-date">Jun 2026 — Jul 2026</span>
+            <h3>MEAN-Stack Trainee</h3>
+            <div class="exp-org">National Telecommunication Institute (NTI)</div>
+            <p class="exp-desc">Built ShopVerse end to end with Node.js, Express, Prisma, PostgreSQL, Redis, Angular 17, RBAC guards, and Stripe checkout.</p>
+          </article>
+          <article class="exp-card">
+            <span class="exp-date">Nov 2024 — May 2025</span>
+            <h3>.NET Developer Intern</h3>
+            <div class="exp-org">Digital Egypt Pioneers Initiative (DEPI)</div>
+            <p class="exp-desc">7-month intensive .NET program covering C#, ASP.NET Core, SQL, and React. Engineered CodeCollab's VSA + PostgreSQL backend.</p>
+          </article>
+          <article class="exp-card">
+            <span class="exp-date">Expected 2027</span>
+            <h3>B.Sc. Computer Science / IS</h3>
+            <div class="exp-org">Misr Higher Institute for Commerce &amp; Computers</div>
+            <p class="exp-desc">Mansoura, Egypt · Software Engineering &amp; Information Systems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-shell">
+          <div>
+            <h2>Let's Build Something Real</h2>
+            <p>Open for Backend (.NET) and Full-Stack (.NET + TypeScript) engineering roles as well as select freelance platform builds.</p>
+          </div>
+          <div class="contact-grid">
+            <a class="c-tile" href="mailto:ahmedbassl913@gmail.com">
+              <span class="c-k">EMAIL</span>
+              <span class="c-v">ahmedbassl913@gmail.com</span>
+            </a>
+            <a class="c-tile" href="https://wa.me/201016659869" target="_blank" rel="noopener">
+              <span class="c-k">WHATSAPP</span>
+              <span class="c-v">+20 101 665 9869</span>
+            </a>
+            <a class="c-tile" href="https://www.linkedin.com/in/ahmed-saad-2234b1408/" target="_blank" rel="noopener">
+              <span class="c-k">LINKEDIN</span>
+              <span class="c-v">ahmed-saad-2234b1408</span>
+            </a>
+            <a class="c-tile" href="https://github.com/ahmed-Basal" target="_blank" rel="noopener">
+              <span class="c-k">GITHUB</span>
+              <span class="c-v">github.com/ahmed-Basal</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>Ahmed Saad · Cairo, Egypt</span>
+    <span><a href="https://github.com/ahmed-Basal" target="_blank" rel="noopener">github.com/ahmed-Basal &nearr;</a></span>
+  </footer>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lb-inner">
+      <img id="lb-img" src="" alt="Project screenshot preview" />
+      <div class="lb-bar">
+        <button class="lb-btn" id="lb-prev" type="button">&larr; Prev</button>
+        <span id="lb-caption"></span>
+        <button class="lb-btn" id="lb-next" type="button">Next &rarr;</button>
+        <button class="lb-btn" id="lb-close" type="button">Close &times;</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    const buttons = document.querySelectorAll('.fchip');
-    const cards = document.querySelectorAll('.work-card');
-    buttons.forEach(btn => {
+    const PROJECTS = [
+      {
+        title: 'DevMeet Egypt',
+        repo: 'ahmed-Basal/Event-Hub',
+        url: 'devmeet-egypt.vercel.app',
+        gh: 'https://github.com/ahmed-Basal/Event-Hub',
+        live: 'https://devmeet-egypt.vercel.app',
+        accent: '#2563eb',
+        badge: 'LIVE ON VERCEL',
+        stackLine: '.NET 11 · Next.js 15 · Keycloak',
+        cats: ['dotnet', 'ts', 'realtime'],
+        desc: "Open-source meetup discovery, Stripe ticketing, and community operations platform engineered for Egypt's developer ecosystem with Keycloak PKCE, advisory locks, SignalR/SSE, and full OpenTelemetry observability.",
+        tags: ['.NET 11', 'FastEndpoints', 'Next.js 15', 'PostgreSQL 17', 'Keycloak', 'Stripe', 'SignalR', 'OpenTelemetry'],
+        mobile: 'https://raw.githubusercontent.com/ahmed-Basal/Event-Hub/main/docs/assets/screenshots/mobile.png',
+        shots: [
+          ['Home', 'https://raw.githubusercontent.com/ahmed-Basal/Event-Hub/main/docs/assets/screenshots/home.png'],
+          ['Events', 'https://raw.githubusercontent.com/ahmed-Basal/Event-Hub/main/docs/assets/screenshots/activities.png'],
+          ['Admin', 'https://raw.githubusercontent.com/ahmed-Basal/Event-Hub/main/docs/assets/screenshots/admin.png'],
+          ['Jaeger OTel', 'https://raw.githubusercontent.com/ahmed-Basal/Event-Hub/main/docs/assets/screenshots/jaeger.png']
+        ]
+      },
+      {
+        title: 'CURATED',
+        repo: 'ahmed-Basal/CURATED',
+        url: 'github.com/ahmed-Basal/CURATED',
+        gh: 'https://github.com/ahmed-Basal/CURATED',
+        live: null,
+        accent: '#d97706',
+        badge: '1-CMD DOCKER',
+        stackLine: '.NET 10 · Next.js 15 · Redis 7',
+        cats: ['dotnet', 'ts', 'realtime'],
+        desc: 'Self-hosted luxury e-commerce storefront and 5-tab admin platform ready in one command — Redis 7 cart caching, optimistic concurrency, rotating JWT cookies, Stripe PaymentIntents, SignalR chat, and Playwright E2E.',
+        tags: ['.NET 10', 'Next.js 15', 'SQL / Postgres', 'Redis 7', 'Stripe', 'SignalR', 'Docker', 'Playwright'],
+        mobile: 'https://raw.githubusercontent.com/ahmed-Basal/CURATED/main/docs/assets/screenshots/mobile-storefront.png',
+        shots: [
+          ['Storefront', 'https://raw.githubusercontent.com/ahmed-Basal/CURATED/main/docs/assets/screenshots/storefront.png'],
+          ['Product', 'https://raw.githubusercontent.com/ahmed-Basal/CURATED/main/docs/assets/screenshots/product-detail.png'],
+          ['Admin', 'https://raw.githubusercontent.com/ahmed-Basal/CURATED/main/docs/assets/screenshots/admin-dashboard.png'],
+          ['Live Chat', 'https://raw.githubusercontent.com/ahmed-Basal/CURATED/main/docs/assets/screenshots/concierge-chat.png']
+        ]
+      },
+      {
+        title: 'VidPulse',
+        repo: 'ahmed-Basal/VidePlus',
+        url: 'github.com/ahmed-Basal/VidePlus',
+        gh: 'https://github.com/ahmed-Basal/VidePlus',
+        live: null,
+        accent: '#e11d48',
+        badge: 'HTTP 206 + SSE',
+        stackLine: '.NET 10 VSA · Next.js 15 · SSE',
+        cats: ['dotnet', 'ts', 'realtime'],
+        desc: 'Full-stack video streaming, Creator Studio, and real-time SSE notification platform built on .NET 10 Minimal API Vertical Slices, Next.js 15 BFF authentication, HTTP 206 byte-range playback, and Azure Blob / Cloudinary.',
+        tags: ['.NET 10 VSA', 'Next.js 15', 'SQL Server', 'HTTP 206', 'SSE', 'Cloudinary'],
+        mobile: 'https://raw.githubusercontent.com/ahmed-Basal/VidePlus/master/docs/screenshots/mobile-home.png',
+        shots: [
+          ['Home Feed', 'https://raw.githubusercontent.com/ahmed-Basal/VidePlus/master/docs/screenshots/home-feed.png'],
+          ['Watch Player', 'https://raw.githubusercontent.com/ahmed-Basal/VidePlus/master/docs/screenshots/watch-player.png'],
+          ['Creator Studio', 'https://raw.githubusercontent.com/ahmed-Basal/VidePlus/master/docs/screenshots/creator-studio.png'],
+          ['Admin Console', 'https://raw.githubusercontent.com/ahmed-Basal/VidePlus/master/docs/screenshots/admin-console.png']
+        ]
+      },
+      {
+        title: 'CodeCollab',
+        repo: 'ahmed-Basal/codecollabs',
+        url: 'github.com/ahmed-Basal/codecollabs',
+        gh: 'https://github.com/ahmed-Basal/codecollabs',
+        live: null,
+        accent: '#4f46e5',
+        badge: 'VSA + CQRS',
+        stackLine: '.NET 9 · PostgreSQL · CQRS',
+        cats: ['dotnet'],
+        desc: 'Developer collaboration workspace for discovering projects, forming teams, and tracking tasks — engineered with Feature-Based Vertical Slice Architecture and lightweight CQRS directly over EF Core and PostgreSQL.',
+        tags: ['.NET 9', 'ASP.NET Core', 'PostgreSQL', 'VSA + CQRS', 'EF Core', 'Playwright'],
+        mobile: null,
+        shots: [
+          ['Workspace', 'https://raw.githubusercontent.com/ahmed-Basal/codecollabs/main/docs/screenshots/home.png'],
+          ['Feed', 'https://raw.githubusercontent.com/ahmed-Basal/codecollabs/main/docs/screenshots/feed.png'],
+          ['Teams', 'https://raw.githubusercontent.com/ahmed-Basal/codecollabs/main/docs/screenshots/collaborations.png'],
+          ['Developers', 'https://raw.githubusercontent.com/ahmed-Basal/codecollabs/main/docs/screenshots/developers.png']
+        ]
+      },
+      {
+        title: 'ShopVerse',
+        repo: 'ahmed-Basal/ShopVerse',
+        url: 'github.com/ahmed-Basal/ShopVerse',
+        gh: 'https://github.com/ahmed-Basal/ShopVerse',
+        live: null,
+        accent: '#059669',
+        badge: '8-VIEW ADMIN',
+        stackLine: 'Angular 17 · Node.js · Prisma',
+        cats: ['ts'],
+        desc: 'Full-stack e-commerce storefront and 8-view role-based admin dashboard with JWT RBAC, Stripe & COD checkout, Multer/Sharp image processing pipelines, Redis email queues, and Playwright E2E tests.',
+        tags: ['Angular 17', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Redis'],
+        mobile: null,
+        shots: [
+          ['Storefront', 'https://raw.githubusercontent.com/ahmed-Basal/ShopVerse/master/docs/screenshots/01-home.png'],
+          ['Products', 'https://raw.githubusercontent.com/ahmed-Basal/ShopVerse/master/docs/screenshots/02-products.png'],
+          ['Details', 'https://raw.githubusercontent.com/ahmed-Basal/ShopVerse/master/docs/screenshots/03-product-details.png'],
+          ['Categories', 'https://raw.githubusercontent.com/ahmed-Basal/ShopVerse/master/docs/screenshots/04-categories.png']
+        ]
+      },
+      {
+        title: 'QuestMind 3D',
+        repo: 'ahmed-Basal/questmind-3d',
+        url: 'github.com/ahmed-Basal/questmind-3d',
+        gh: 'https://github.com/ahmed-Basal/questmind-3d',
+        live: null,
+        accent: '#0d9488',
+        badge: '3D DESKTOP OS',
+        stackLine: 'TypeScript · Electron · SQLite',
+        cats: ['ts'],
+        desc: 'Tactile 3D Acid Mint Neo-Brutalist Windows desktop focus & task management OS engineered for ADHD workflows — time blocks, 30-day habits heatmap, 14-table local SQLite database, and Web + Electron Playwright E2E.',
+        tags: ['TypeScript', 'Electron', 'SQLite', 'Playwright E2E'],
+        mobile: null,
+        shots: [
+          ['3D Boss Art', 'https://raw.githubusercontent.com/ahmed-Basal/questmind-3d/main/public/assets/boss_3d.jpg'],
+          ['3D Trophy', 'https://raw.githubusercontent.com/ahmed-Basal/questmind-3d/main/public/assets/trophy_3d.jpg'],
+          ['3D Companion', 'https://raw.githubusercontent.com/ahmed-Basal/questmind-3d/main/public/assets/pet_3d.jpg']
+        ]
+      }
+    ];
+
+    /* 1. Render Gallery Grid */
+    const grid = document.getElementById('gallery-grid');
+    PROJECTS.forEach((p, pIdx) => {
+      const card = document.createElement('article');
+      card.className = 'p-card';
+      card.style.setProperty('--accent', p.accent);
+      card.dataset.cats = p.cats.join(' ');
+      card.innerHTML = `
+        <div class="p-media" data-pidx="${pIdx}" data-sidx="0">
+          <img src="${p.shots[0][1]}" alt="${p.title} — ${p.shots[0][0]}" loading="lazy" />
+          <span class="p-pill-top"><span class="dot"></span>${p.badge}</span>
+          <span class="p-zoom-hint">Click to Zoom</span>
+        </div>
+        <div class="thumb-strip" role="tablist" aria-label="${p.title} views">
+          ${p.shots.map((s, sIdx) => `<button class="thumb-btn" role="tab" aria-selected="${sIdx === 0}" data-pidx="${pIdx}" data-sidx="${sIdx}">${s[0]}</button>`).join('')}
+        </div>
+        <div class="p-body">
+          <div class="p-head">
+            <div>
+              <h3 class="p-title">${p.title}</h3>
+              <div class="p-repo">${p.repo}</div>
+            </div>
+          </div>
+          <p class="p-desc">${p.desc}</p>
+          <div class="p-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+          <div class="p-foot">
+            ${p.live ? `<a class="p-link primary" href="${p.live}" target="_blank" rel="noopener">Live App &nearr;</a>` : ''}
+            <a class="p-link ${p.live ? '' : 'primary'}" href="${p.gh}" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    /* 2. Screenshot switching inside cards */
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.thumb-btn');
+      if (btn) {
+        const pIdx = Number(btn.dataset.pidx);
+        const sIdx = Number(btn.dataset.sidx);
+        const card = btn.closest('.p-card');
+        const media = card.querySelector('.p-media');
+        const img = media.querySelector('img');
+        const shot = PROJECTS[pIdx].shots[sIdx];
+        img.src = shot[1];
+        img.alt = `${PROJECTS[pIdx].title} — ${shot[0]}`;
+        media.dataset.sidx = String(sIdx);
+        card.querySelectorAll('.thumb-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        return;
+      }
+      const media = e.target.closest('.p-media');
+      if (media) {
+        openLightbox(Number(media.dataset.pidx), Number(media.dataset.sidx));
+      }
+    });
+
+    /* 3. Interactive 3D Hero Stage */
+    let activeHero = 0;
+    const stageImg = document.getElementById('stage-img');
+    const stageUrl = document.getElementById('stage-url');
+    const stageStack = document.getElementById('stage-stack');
+    const stageTitle = document.getElementById('stage-title');
+    const stageDot = document.getElementById('stage-dot');
+    const stagePhone = document.getElementById('stage-phone');
+    const stagePhoneImg = document.getElementById('stage-phone-img');
+    const swBtns = document.querySelectorAll('.sw-btn');
+
+    function setHeroProject(idx) {
+      activeHero = idx;
+      const p = PROJECTS[idx];
+      stageImg.src = p.shots[0][1];
+      stageImg.alt = `${p.title} preview`;
+      stageUrl.textContent = p.url;
+      stageStack.textContent = p.stackLine;
+      stageTitle.textContent = p.title;
+      stageDot.style.background = p.accent;
+      if (p.mobile) {
+        stagePhone.classList.remove('hidden');
+        stagePhoneImg.src = p.mobile;
+      } else {
+        stagePhone.classList.add('hidden');
+      }
+      swBtns.forEach(b => b.setAttribute('aria-selected', String(Number(b.dataset.idx) === idx)));
+    }
+
+    swBtns.forEach(b => b.addEventListener('click', () => {
+      setHeroProject(Number(b.dataset.idx));
+    }));
+    document.getElementById('stage-screen').addEventListener('click', () => openLightbox(activeHero, 0));
+
+    /* 4. Smooth 3D Mouse Tilt on Desktop (respects hover & reduced-motion) */
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (finePointer && !reducedMotion) {
+      const heroStage = document.getElementById('hero-stage');
+      heroStage.parentElement.addEventListener('mousemove', (e) => {
+        const r = heroStage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        heroStage.style.transform = `rotateY(${(x * 16 - 4).toFixed(2)}deg) rotateX(${(-y * 12 + 2).toFixed(2)}deg)`;
+      });
+      heroStage.parentElement.addEventListener('mouseleave', () => {
+        heroStage.style.transform = 'rotateY(-8deg) rotateX(4deg)';
+      });
+
+      document.querySelectorAll('.p-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(1000px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    /* 5. Filter Chips */
+    const fchips = document.querySelectorAll('.fchip');
+    fchips.forEach(btn => {
       btn.addEventListener('click', () => {
         const f = btn.dataset.filter;
-        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        cards.forEach(c => {
+        fchips.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        document.querySelectorAll('.p-card').forEach(c => {
           const cats = c.dataset.cats.split(' ');
           c.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
         });
       });
+    });
+
+    /* 6. Lightbox Gallery */
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-caption');
+    let lbP = 0, lbS = 0;
+
+    function renderLightbox() {
+      const p = PROJECTS[lbP];
+      const s = p.shots[lbS];
+      lbImg.src = s[1];
+      lbImg.alt = `${p.title} — ${s[0]}`;
+      lbCap.textContent = `${p.title} · ${s[0]} (${lbS + 1}/${p.shots.length})`;
+    }
+    function openLightbox(pIdx, sIdx) {
+      lbP = pIdx; lbS = sIdx;
+      renderLightbox();
+      lb.classList.add('open');
+    }
+    document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+    document.getElementById('lb-prev').addEventListener('click', () => {
+      const len = PROJECTS[lbP].shots.length;
+      lbS = (lbS - 1 + len) % len;
+      renderLightbox();
+    });
+    document.getElementById('lb-next').addEventListener('click', () => {
+      const len = PROJECTS[lbP].shots.length;
+      lbS = (lbS + 1) % len;
+      renderLightbox();
+    });
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') lb.classList.remove('open');
+      if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+      if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
     });
   </script>
 </body>
